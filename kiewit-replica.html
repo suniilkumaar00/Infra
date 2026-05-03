@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Kiewit Corporation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --yellow:#f5a800;
+  --yellow-dark:#d99200;
+  --navy:#003366;
+  --navy-light:#004080;
+  --dark:#1a1a1a;
+  --mid:#444;
+  --light:#f5f5f5;
+  --white:#ffffff;
+  --border:#ddd;
+  --font-head:'Montserrat',sans-serif;
+  --font-body:'Open Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--dark);background:#fff;overflow-x:hidden}
+
+/* ── UTILITY ── */
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.btn{display:inline-block;font-family:var(--font-head);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.7rem 1.6rem;text-decoration:none;cursor:pointer;transition:all .2s;border:none}
+.btn-yellow{background:var(--yellow);color:var(--dark)}
+.btn-yellow:hover{background:var(--yellow-dark)}
+.btn-outline-white{background:transparent;color:#fff;border:2px solid #fff}
+.btn-outline-white:hover{background:#fff;color:var(--dark)}
+.btn-outline-dark{background:transparent;color:var(--dark);border:2px solid var(--dark)}
+.btn-outline-dark:hover{background:var(--dark);color:#fff}
+
+/* ── TOP BAR ── */
+.top-bar{background:var(--navy);padding:.35rem 0;font-size:.72rem;color:rgba(255,255,255,.7);font-family:var(--font-head)}
+.top-bar .container{display:flex;justify-content:flex-end;gap:1.5rem;align-items:center}
+.top-bar a{color:rgba(255,255,255,.7);text-decoration:none;transition:color .2s}
+.top-bar a:hover{color:#fff}
+
+/* ── NAVBAR ── */
+nav{background:#fff;position:sticky;top:0;z-index:1000;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.nav-inner{display:flex;align-items:stretch;justify-content:space-between;height:64px}
+.nav-logo{display:flex;align-items:center;padding:0 24px 0 0;text-decoration:none;flex-shrink:0}
+.nav-logo svg{height:32px;width:auto}
+.nav-menu{display:flex;align-items:stretch;list-style:none;gap:0}
+.nav-item{position:relative;display:flex;align-items:stretch}
+.nav-link{display:flex;align-items:center;padding:0 1rem;font-family:var(--font-head);font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dark);text-decoration:none;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:border-color .2s,color .2s;background:none;border-top:none;border-left:none;border-right:none}
+.nav-link:hover,.nav-item:hover>.nav-link{color:var(--yellow);border-bottom-color:var(--yellow)}
+.nav-search{display:flex;align-items:center;padding:0 1rem;cursor:pointer;color:var(--mid)}
+.nav-search:hover{color:var(--yellow)}
+
+/* ── MEGA MENU ── */
+.mega-menu{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:#fff;box-shadow:0 8px 32px rgba(0,0,0,.15);width:700px;padding:2rem;display:none;z-index:2000;border-top:3px solid var(--yellow)}
+.nav-item:hover .mega-menu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
+.mega-col h4{font-family:var(--font-head);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);margin-bottom:.8rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.mega-col ul{list-style:none}
+.mega-col ul li a{display:block;font-size:.82rem;color:var(--mid);text-decoration:none;padding:.3rem 0;transition:color .2s}
+.mega-col ul li a:hover{color:var(--yellow)}
+.mega-markets{width:900px;grid-template-columns:repeat(4,1fr)}
+
+/* Mobile nav toggle */
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:0 1rem;background:none;border:none}
+.nav-toggle span{width:24px;height:2px;background:var(--dark);display:block;transition:all .3s}
+
+/* ── HERO SLIDER ── */
+.hero{position:relative;height:600px;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s;display:flex;align-items:flex-end}
+.slide.active{opacity:1;z-index:1}
+.slide-bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.slide-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.65) 40%,transparent 80%)}
+.slide-content{position:relative;z-index:2;padding:3rem 3rem 3.5rem;max-width:580px}
+.slide-label{font-family:var(--font-head);font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--yellow);margin-bottom:.8rem}
+.slide-title{font-family:var(--font-head);font-size:2.4rem;font-weight:800;color:#fff;line-height:1.15;margin-bottom:1rem}
+.slide-desc{font-size:.92rem;color:rgba(255,255,255,.85);line-height:1.6;margin-bottom:1.5rem}
+.slide-dots{position:absolute;bottom:1.5rem;right:2rem;z-index:10;display:flex;gap:.6rem}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;border:none;transition:background .2s}
+.dot.active{background:var(--yellow)}
+.slide-arrows{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);z-index:10;display:flex;gap:.5rem}
+.arrow{width:38px;height:38px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.arrow:hover{background:var(--yellow);border-color:var(--yellow)}
+
+/* ── STATS BAR ── */
+.stats-bar{background:var(--navy);padding:2.5rem 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center}
+.stat-num{font-family:var(--font-head);font-size:2.6rem;font-weight:800;color:var(--yellow);line-height:1}
+.stat-label{font-size:.82rem;color:rgba(255,255,255,.75);margin-top:.4rem;font-family:var(--font-head);letter-spacing:.04em}
+
+/* ── SECTION HEADERS ── */
+.section-label{font-family:var(--font-head);font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--yellow);margin-bottom:.6rem}
+.section-title{font-family:var(--font-head);font-size:2rem;font-weight:800;color:var(--navy);line-height:1.2;margin-bottom:1rem}
+.section-desc{font-size:.95rem;color:var(--mid);line-height:1.75;max-width:700px}
+
+/* ── INTRO SECTION ── */
+.intro-section{padding:5rem 0;background:#fff}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.intro-images{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.intro-img{aspect-ratio:4/3;background:#c8c8c8;overflow:hidden}
+.intro-img svg{width:100%;height:100%}
+.intro-img.tall{grid-row:span 2;aspect-ratio:auto}
+
+/* ── TABBED SECTION ── */
+.tabs-section{padding:5rem 0;background:var(--light)}
+.tab-nav{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:2.5rem;overflow-x:auto}
+.tab-btn{font-family:var(--font-head);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.85rem 1.4rem;cursor:pointer;background:none;border:none;color:var(--mid);border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:all .2s}
+.tab-btn.active,.tab-btn:hover{color:var(--navy);border-bottom-color:var(--yellow)}
+.tab-content{display:none;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.tab-content.active{display:grid}
+.tab-img{aspect-ratio:16/9;background:#ccc;overflow:hidden}
+.tab-img svg{width:100%;height:100%}
+.tab-text h3{font-family:var(--font-head);font-size:1.4rem;font-weight:700;color:var(--navy);margin-bottom:1rem}
+.tab-text p{font-size:.92rem;color:var(--mid);line-height:1.75;margin-bottom:1.5rem}
+
+/* ── MARKETS SECTION ── */
+.markets-section{padding:5rem 0;background:#fff}
+.markets-intro{text-align:center;margin-bottom:3rem}
+.markets-intro .section-desc{margin:0 auto}
+.markets-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.market-card{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:1}
+.market-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .5s}
+.market-card:hover .market-bg{transform:scale(1.06)}
+.market-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,30,60,.85) 40%,rgba(0,30,60,.3) 100%)}
+.market-info{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:1.2rem}
+.market-icon{width:36px;height:36px;margin-bottom:.6rem;color:var(--yellow)}
+.market-name{font-family:var(--font-head);font-size:.95rem;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.3rem}
+.market-link{font-family:var(--font-head);font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow);text-decoration:none}
+
+/* ── NUCLEAR CTA ── */
+.nuclear-section{background:var(--navy);padding:4rem 0}
+.nuclear-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.nuclear-text .section-title{color:#fff}
+.nuclear-text .section-desc{color:rgba(255,255,255,.8);max-width:100%}
+.nuclear-img{aspect-ratio:16/9;overflow:hidden;background:#003}
+.nuclear-img svg{width:100%;height:100%}
+
+/* ── CAREERS SECTION ── */
+.careers-section{padding:5rem 0;background:var(--light)}
+.careers-intro{margin-bottom:3rem}
+.careers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.career-card{background:#fff;padding:2rem 1.5rem;border-top:4px solid var(--yellow);transition:box-shadow .2s}
+.career-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.career-card h3{font-family:var(--font-head);font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:.75rem}
+.career-card p{font-size:.85rem;color:var(--mid);line-height:1.7;margin-bottom:1.2rem}
+.career-link{font-family:var(--font-head);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow);text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
+.career-link::after{content:'→'}
+.career-link:hover{color:var(--yellow-dark)}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);color:rgba(255,255,255,.7)}
+.footer-top{padding:3.5rem 0;display:grid;grid-template-columns:220px 1fr 1fr 1fr;gap:3rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-logo{margin-bottom:1.2rem}
+.footer-logo svg{height:28px;width:auto}
+.footer-about{font-size:.83rem;line-height:1.7;margin-bottom:1.2rem}
+.footer-social{display:flex;gap:.75rem}
+.social-icon{width:32px;height:32px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-size:.8rem;transition:background .2s}
+.social-icon:hover{background:var(--yellow);color:var(--dark)}
+.footer-col h4{font-family:var(--font-head);font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#fff;margin-bottom:1rem}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:.5rem}
+.footer-col ul li a{font-size:.83rem;color:rgba(255,255,255,.6);text-decoration:none;transition:color .2s}
+.footer-col ul li a:hover{color:var(--yellow)}
+.footer-bottom{padding:1.2rem 0;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;flex-wrap:wrap;gap:.5rem}
+.footer-bottom-links{display:flex;gap:1.5rem}
+.footer-bottom-links a{color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s}
+.footer-bottom-links a:hover{color:#fff}
+
+/* ── SCENE ILLUSTRATIONS (SVG placeholders) ── */
+.scene{width:100%;height:100%}
+
+@media(max-width:900px){
+  .nav-menu{display:none}.nav-toggle{display:flex}
+  .hero{height:480px}.slide-title{font-size:1.7rem}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .intro-grid,.nuclear-inner,.tab-content.active{grid-template-columns:1fr}
+  .markets-grid{grid-template-columns:repeat(2,1fr)}
+  .careers-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .mega-menu{display:none!important}
+}
+@media(max-width:540px){
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .markets-grid{grid-template-columns:1fr 1fr}
+  .careers-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="container">
+    <a href="#">EN</a>
+    <a href="#">CA</a>
+    <a href="#">ES</a>
+    <a href="#">FR</a>
+    <a href="#">Contact</a>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <!-- Logo -->
+      <a href="#" class="nav-logo">
+        <svg viewBox="0 0 160 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="160" height="40" fill="none"/>
+          <text x="0" y="30" font-family="Montserrat,sans-serif" font-weight="900" font-size="28" fill="#003366" letter-spacing="1">KIEWIT</text>
+        </svg>
+      </a>
+
+      <ul class="nav-menu">
+        <!-- Who We Are -->
+        <li class="nav-item">
+          <button class="nav-link">Who We Are</button>
+          <div class="mega-menu" style="width:520px;grid-template-columns:1fr 1fr">
+            <div class="mega-col">
+              <h4>About Kiewit</h4>
+              <ul>
+                <li><a href="#">About Kiewit</a></li>
+                <li><a href="#">Our Commitments</a></li>
+                <li><a href="#">Safety</a></li>
+                <li><a href="#">Sustainability</a></li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <h4>More</h4>
+              <ul>
+                <li><a href="#">Our History</a></li>
+                <li><a href="#">Our Technology</a></li>
+                <li><a href="#">Our Equipment</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <!-- What We Do -->
+        <li class="nav-item">
+          <button class="nav-link">What We Do</button>
+          <div class="mega-menu" style="width:560px;grid-template-columns:1fr 1fr">
+            <div class="mega-col">
+              <h4>Services</h4>
+              <ul>
+                <li><a href="#">Our Services</a></li>
+                <li><a href="#">Construction</a></li>
+                <li><a href="#">Engineering</a></li>
+                <li><a href="#">Procurement</a></li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <h4>Delivery</h4>
+              <ul>
+                <li><a href="#">Project Delivery</a></li>
+                <li><a href="#">Development &amp; Investment</a></li>
+                <li><a href="#">Specialty Foundations</a></li>
+                <li><a href="#">Our Projects</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <!-- Markets -->
+        <li class="nav-item">
+          <button class="nav-link">Markets</button>
+          <div class="mega-menu mega-markets" style="width:860px;grid-template-columns:repeat(4,1fr)">
+            <div class="mega-col">
+              <h4>Building</h4>
+              <ul>
+                <li><a href="#">Cultural</a></li>
+                <li><a href="#">Federal &amp; Gov</a></li>
+                <li><a href="#">Healthcare</a></li>
+                <li><a href="#">Mission Critical</a></li>
+                <li><a href="#">Sports &amp; Entertainment</a></li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <h4>Energy</h4>
+              <ul>
+                <li><a href="#">Power</a></li>
+                <li><a href="#">Nuclear</a></li>
+                <li><a href="#">Oil, Gas &amp; Chemical</a></li>
+                <li><a href="#">Industrial</a></li>
+                <li><a href="#">Mining</a></li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <h4>Civil</h4>
+              <ul>
+                <li><a href="#">Transportation</a></li>
+                <li><a href="#">Water</a></li>
+                <li><a href="#">Marine</a></li>
+                <li><a href="#">Bridges</a></li>
+                <li><a href="#">Tunnels</a></li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <h4>Industrial</h4>
+              <ul>
+                <li><a href="#">Data Centers</a></li>
+                <li><a href="#">Semiconductors</a></li>
+                <li><a href="#">Process &amp; Mfg</a></li>
+                <li><a href="#">Fabrication</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="#">Newsroom</a></li>
+        <!-- Careers -->
+        <li class="nav-item">
+          <button class="nav-link">Careers</button>
+          <div class="mega-menu" style="width:480px;grid-template-columns:1fr 1fr">
+            <div class="mega-col">
+              <h4>Opportunities</h4>
+              <ul>
+                <li><a href="#">Careers at Kiewit</a></li>
+                <li><a href="#">Students &amp; Graduates</a></li>
+                <li><a href="#">Staff Professionals</a></li>
+                <li><a href="#">Skilled Trades &amp; Craft</a></li>
+                <li><a href="#">Veterans</a></li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <h4>Search Jobs</h4>
+              <ul>
+                <li><a href="#">Search Staff Jobs</a></li>
+                <li><a href="#">Search Craft Jobs</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <!-- Connect -->
+        <li class="nav-item">
+          <button class="nav-link">Connect</button>
+          <div class="mega-menu" style="width:320px;grid-template-columns:1fr">
+            <div class="mega-col">
+              <h4>Connect With Us</h4>
+              <ul>
+                <li><a href="#">Business With Us</a></li>
+                <li><a href="#">Vendor Participation</a></li>
+                <li><a href="#">Locations</a></li>
+                <li><a href="#">Contact Us</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <div style="display:flex;align-items:center;gap:.5rem">
+        <button class="nav-search" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SLIDER -->
+<section class="hero">
+  <!-- Slide 1 -->
+  <div class="slide active">
+    <div class="slide-bg" style="background-color:#1a2a3a">
+      <svg width="100%" height="100%" viewBox="0 0 1400 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a3a5c"/><stop offset="100%" stop-color="#0a1a2e"/></linearGradient></defs>
+        <rect width="1400" height="600" fill="url(#sky1)"/>
+        <!-- Highway scene -->
+        <rect x="0" y="420" width="1400" height="180" fill="#111"/>
+        <rect x="0" y="415" width="1400" height="12" fill="#222"/>
+        <!-- Lane markings -->
+        <rect x="680" y="420" width="40" height="12" fill="#f5a800" opacity=".7"/>
+        <rect x="680" y="460" width="40" height="12" fill="#f5a800" opacity=".5"/>
+        <rect x="680" y="500" width="40" height="12" fill="#f5a800" opacity=".3"/>
+        <!-- Bridge supports -->
+        <rect x="900" y="200" width="20" height="220" fill="#2a3a4a"/>
+        <rect x="1050" y="160" width="20" height="260" fill="#2a3a4a"/>
+        <rect x="1200" y="180" width="20" height="240" fill="#2a3a4a"/>
+        <!-- Bridge deck -->
+        <rect x="880" y="195" width="360" height="16" fill="#1e2e3e"/>
+        <!-- Cable stays -->
+        <line x1="960" y1="100" x2="900" y2="210" stroke="#f5a800" stroke-width="2" opacity=".5"/>
+        <line x1="960" y1="100" x2="940" y2="210" stroke="#f5a800" stroke-width="1.5" opacity=".4"/>
+        <line x1="960" y1="100" x2="980" y2="210" stroke="#f5a800" stroke-width="1.5" opacity=".4"/>
+        <line x1="960" y1="100" x2="1020" y2="210" stroke="#f5a800" stroke-width="1" opacity=".3"/>
+        <!-- Tower -->
+        <rect x="952" y="60" width="16" height="150" fill="#1e2e3e"/>
+        <!-- Lights -->
+        <circle cx="300" cy="380" r="3" fill="#fff" opacity=".8"/>
+        <circle cx="500" cy="370" r="3" fill="#fff" opacity=".6"/>
+        <circle cx="700" cy="380" r="3" fill="#fff" opacity=".7"/>
+      </svg>
+    </div>
+    <div class="slide-content">
+      <div class="slide-label">Services</div>
+      <h2 class="slide-title">Engineering. Construction. Solutions.</h2>
+      <p class="slide-desc">Integrated construction and engineering solutions that deliver — safely, on time and with certainty.</p>
+      <a href="#" class="btn btn-yellow">Explore Our Solutions</a>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide">
+    <div class="slide-bg" style="background-color:#0d1f2d">
+      <svg width="100%" height="100%" viewBox="0 0 1400 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d1f2d"/><stop offset="100%" stop-color="#050f18"/></linearGradient></defs>
+        <rect width="1400" height="600" fill="url(#sky2)"/>
+        <!-- Industrial fabrication scene -->
+        <rect x="0" y="350" width="1400" height="250" fill="#0a1218"/>
+        <!-- Large structures -->
+        <rect x="700" y="150" width="60" height="200" fill="#1a2530" stroke="#253545" stroke-width="1"/>
+        <rect x="820" y="100" width="80" height="250" fill="#1a2530" stroke="#253545" stroke-width="1"/>
+        <rect x="960" y="180" width="50" height="170" fill="#1a2530" stroke="#253545" stroke-width="1"/>
+        <!-- Pipes -->
+        <rect x="680" y="310" width="350" height="14" fill="#1e3040" rx="7"/>
+        <rect x="680" y="330" width="350" height="10" fill="#1e3040" rx="5"/>
+        <!-- Cranes -->
+        <line x1="1100" y1="80" x2="1100" y2="360" stroke="#2a3a4a" stroke-width="8"/>
+        <line x1="1000" y1="85" x2="1200" y2="85" stroke="#2a3a4a" stroke-width="6"/>
+        <line x1="1100" y1="85" x2="1130" y2="200" stroke="#f5a800" stroke-width="2" opacity=".6"/>
+        <!-- Glowing elements -->
+        <circle cx="860" cy="290" r="5" fill="#f5a800" opacity=".8"/>
+        <circle cx="960" cy="270" r="4" fill="#f5a800" opacity=".6"/>
+        <circle cx="1050" cy="300" r="3" fill="#f5a800" opacity=".7"/>
+      </svg>
+    </div>
+    <div class="slide-content">
+      <div class="slide-label">Markets</div>
+      <h2 class="slide-title">World-Class Fabrication Capabilities</h2>
+      <p class="slide-desc">Kiewit combines world-renowned capabilities with EPC expertise for seamless project delivery.</p>
+      <a href="#" class="btn btn-yellow">Fabrication Capabilities</a>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide">
+    <div class="slide-bg" style="background-color:#0a1520">
+      <svg width="100%" height="100%" viewBox="0 0 1400 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0a1520"/><stop offset="100%" stop-color="#040c14"/></linearGradient></defs>
+        <rect width="1400" height="600" fill="url(#sky3)"/>
+        <!-- Power transmission scene -->
+        <rect x="0" y="400" width="1400" height="200" fill="#060e16"/>
+        <!-- Transmission towers -->
+        <g stroke="#2a3a4a" stroke-width="2" fill="none">
+          <line x1="800" y1="100" x2="780" y2="400"/><line x1="800" y1="100" x2="820" y2="400"/>
+          <line x1="760" y1="180" x2="840" y2="180"/><line x1="770" y1="220" x2="830" y2="220"/>
+          <line x1="780" y1="260" x2="820" y2="260"/>
+        </g>
+        <g stroke="#2a3a4a" stroke-width="2" fill="none">
+          <line x1="1050" y1="120" x2="1030" y2="400"/><line x1="1050" y1="120" x2="1070" y2="400"/>
+          <line x1="1010" y1="200" x2="1090" y2="200"/><line x1="1020" y1="240" x2="1080" y2="240"/>
+        </g>
+        <!-- Power lines -->
+        <path d="M760 180 Q905 210 1010 200" stroke="#f5a800" stroke-width="1.5" fill="none" opacity=".5"/>
+        <path d="M770 220 Q905 250 1020 240" stroke="#f5a800" stroke-width="1.5" fill="none" opacity=".4"/>
+        <path d="M780 260 Q905 285 1030 280" stroke="#f5a800" stroke-width="1.5" fill="none" opacity=".35"/>
+        <!-- Substation boxes -->
+        <rect x="580" y="320" width="120" height="80" fill="#0e1e2e" stroke="#1e3040" stroke-width="1"/>
+        <rect x="720" y="340" width="80" height="60" fill="#0e1e2e" stroke="#1e3040" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="slide-content">
+      <div class="slide-label">Markets</div>
+      <h2 class="slide-title">Powering Progress for an Evolving Grid</h2>
+      <p class="slide-desc">Transmission and distribution solutions that power progress across North America.</p>
+      <a href="#" class="btn btn-yellow">Explore Power Delivery</a>
+    </div>
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="slide">
+    <div class="slide-bg" style="background-color:#111820">
+      <svg width="100%" height="100%" viewBox="0 0 1400 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <rect width="1400" height="600" fill="#111820"/>
+        <!-- Workers scene -->
+        <rect x="0" y="380" width="1400" height="220" fill="#0a1018"/>
+        <rect x="0" y="375" width="1400" height="10" fill="#151d25"/>
+        <!-- Construction site -->
+        <rect x="650" y="200" width="180" height="180" fill="#1a2530" stroke="#253545" stroke-width="1"/>
+        <rect x="850" y="160" width="120" height="220" fill="#1a2530" stroke="#253545" stroke-width="1"/>
+        <!-- Scaffolding lines -->
+        <line x1="650" y1="250" x2="970" y2="250" stroke="#2a3a4a" stroke-width="1"/>
+        <line x1="650" y1="300" x2="970" y2="300" stroke="#2a3a4a" stroke-width="1"/>
+        <line x1="700" y1="200" x2="700" y2="380" stroke="#2a3a4a" stroke-width="1"/>
+        <line x1="750" y1="200" x2="750" y2="380" stroke="#2a3a4a" stroke-width="1"/>
+        <line x1="900" y1="160" x2="900" y2="380" stroke="#2a3a4a" stroke-width="1"/>
+        <!-- Hard hat silhouettes -->
+        <ellipse cx="500" cy="365" rx="18" ry="8" fill="#f5a800" opacity=".8"/>
+        <rect x="490" y="340" width="20" height="28" fill="#253545" rx="2"/>
+        <ellipse cx="560" cy="360" rx="16" ry="7" fill="#f5a800" opacity=".7"/>
+        <rect x="550" y="337" width="18" height="26" fill="#253545" rx="2"/>
+      </svg>
+    </div>
+    <div class="slide-content">
+      <div class="slide-label">Careers</div>
+      <h2 class="slide-title">Build Your Best.</h2>
+      <p class="slide-desc">At Kiewit, you'll find more opportunity, cutting-edge training and real responsibility from Day One.</p>
+      <a href="#" class="btn btn-yellow">Explore Careers at Kiewit</a>
+    </div>
+  </div>
+
+  <!-- Dots & Arrows -->
+  <div class="slide-dots" id="dots"></div>
+  <div class="slide-arrows">
+    <button class="arrow" id="prevBtn">&#8592;</button>
+    <button class="arrow" id="nextBtn">&#8594;</button>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<section class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      <div><div class="stat-num">$18.2B</div><div class="stat-label">2025 Revenues</div></div>
+      <div><div class="stat-num">34,500</div><div class="stat-label">Craft &amp; Staff Employees</div></div>
+      <div><div class="stat-num">4,000+</div><div class="stat-label">Employees Across Engineering</div></div>
+      <div><div class="stat-num">#3</div><div class="stat-label">ENR Top 400 Contractors</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO SECTION -->
+<section class="intro-section">
+  <div class="container">
+    <div class="intro-grid">
+      <div>
+        <div class="section-label">About Kiewit</div>
+        <h2 class="section-title">Integrated Solutions for Today's Most Complex Projects</h2>
+        <p class="section-desc" style="margin-bottom:1.5rem">We exist to help our clients solve the impossible. Backed by more than 140 years of self-perform construction expertise and integrated EPC capabilities, Kiewit brings unmatched control, quality and schedule certainty to energy and infrastructure projects of every size.</p>
+        <a href="#" class="btn btn-outline-dark">Explore Solutions</a>
+      </div>
+      <div class="intro-images">
+        <div class="intro-img tall" style="grid-row:span 2;background:#c0cdd8">
+          <svg class="scene" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="400" fill="#c0cdd8"/>
+            <rect x="0" y="270" width="300" height="130" fill="#a0adb8"/>
+            <!-- Building frame -->
+            <rect x="80" y="60" width="140" height="220" fill="#d0dde8" stroke="#b0bdc8" stroke-width="1"/>
+            <line x1="80" y1="100" x2="220" y2="100" stroke="#b0bdc8" stroke-width="1"/>
+            <line x1="80" y1="140" x2="220" y2="140" stroke="#b0bdc8" stroke-width="1"/>
+            <line x1="80" y1="180" x2="220" y2="180" stroke="#b0bdc8" stroke-width="1"/>
+            <line x1="80" y1="220" x2="220" y2="220" stroke="#b0bdc8" stroke-width="1"/>
+            <line x1="150" y1="60" x2="150" y2="280" stroke="#b0bdc8" stroke-width="1"/>
+            <!-- Crane -->
+            <line x1="230" y1="20" x2="230" y2="280" stroke="#8090a0" stroke-width="5"/>
+            <line x1="170" y1="22" x2="270" y2="22" stroke="#8090a0" stroke-width="4"/>
+            <line x1="230" y1="22" x2="248" y2="100" stroke="#f5a800" stroke-width="2"/>
+            <!-- Workers -->
+            <circle cx="130" cy="275" r="8" fill="#6080a0"/>
+            <rect x="124" y="282" width="12" height="18" fill="#6080a0" rx="2"/>
+            <ellipse cx="130" cy="271" rx="10" ry="5" fill="#f5a800"/>
+          </svg>
+        </div>
+        <div class="intro-img" style="background:#8090a0">
+          <svg class="scene" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="200" fill="#8090a0"/>
+            <rect x="0" y="120" width="300" height="80" fill="#606e7a"/>
+            <!-- Pipeline -->
+            <rect x="20" y="90" width="260" height="22" fill="#a0b0c0" rx="11"/>
+            <rect x="20" y="94" width="260" height="14" fill="#90a0b0" rx="7"/>
+            <circle cx="80" cy="101" r="12" fill="#708090" stroke="#506070" stroke-width="2"/>
+            <circle cx="180" cy="101" r="12" fill="#708090" stroke="#506070" stroke-width="2"/>
+            <circle cx="260" cy="101" r="10" fill="#708090" stroke="#506070" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="intro-img" style="background:#6a8090">
+          <svg class="scene" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="200" fill="#6a8090"/>
+            <rect x="0" y="130" width="300" height="70" fill="#4a5e6a"/>
+            <!-- Power lines -->
+            <line x1="80" y1="30" x2="70" y2="130" stroke="#90a0b0" stroke-width="3"/>
+            <line x1="80" y1="30" x2="90" y2="130" stroke="#90a0b0" stroke-width="3"/>
+            <line x1="60" y1="60" x2="100" y2="60" stroke="#90a0b0" stroke-width="2"/>
+            <line x1="220" y1="40" x2="210" y2="130" stroke="#90a0b0" stroke-width="3"/>
+            <line x1="220" y1="40" x2="230" y2="130" stroke="#90a0b0" stroke-width="3"/>
+            <line x1="200" y1="70" x2="240" y2="70" stroke="#90a0b0" stroke-width="2"/>
+            <path d="M60 60 Q150 80 200 70" stroke="#f5a800" stroke-width="1.5" fill="none" opacity=".7"/>
+            <path d="M60 75 Q150 95 200 85" stroke="#f5a800" stroke-width="1.5" fill="none" opacity=".5"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TABBED SERVICES SECTION -->
+<section class="tabs-section">
+  <div class="container">
+    <div class="section-label">Our Services</div>
+    <h2 class="section-title">End-to-End Expertise. Exceptional Execution.</h2>
+    <p class="section-desc" style="margin-bottom:2.5rem">When you partner with Kiewit, you're getting trusted experts in every aspect of project delivery — from feasibility and design through execution and commissioning.</p>
+
+    <div class="tab-nav">
+      <button class="tab-btn active" data-tab="engineering">Engineering</button>
+      <button class="tab-btn" data-tab="construction">Construction</button>
+      <button class="tab-btn" data-tab="procurement">Procurement</button>
+      <button class="tab-btn" data-tab="delivery">Project Delivery</button>
+      <button class="tab-btn" data-tab="development">Development &amp; Investment</button>
+    </div>
+
+    <div class="tab-content active" id="tab-engineering">
+      <div class="tab-img" style="background:#b0bec8">
+        <svg class="scene" viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="340" fill="#b0bec8"/>
+          <rect x="0" y="220" width="600" height="120" fill="#90a0b0"/>
+          <!-- Engineers at work scene -->
+          <rect x="100" y="100" width="400" height="130" fill="#c8d6e0" stroke="#a8b8c8" stroke-width="1"/>
+          <rect x="120" y="120" width="80" height="100" fill="#d8e4ec"/>
+          <rect x="220" y="120" width="80" height="100" fill="#d8e4ec"/>
+          <rect x="320" y="120" width="80" height="100" fill="#d8e4ec"/>
+          <!-- Blueprint lines -->
+          <line x1="130" y1="140" x2="190" y2="140" stroke="#7090b0" stroke-width="1"/>
+          <line x1="130" y1="155" x2="190" y2="155" stroke="#7090b0" stroke-width="1"/>
+          <line x1="130" y1="170" x2="190" y2="170" stroke="#7090b0" stroke-width="1"/>
+          <circle cx="160" cy="190" r="15" fill="none" stroke="#7090b0" stroke-width="1"/>
+          <!-- Person -->
+          <circle cx="500" cy="185" r="18" fill="#8090a0"/>
+          <rect x="484" y="200" width="30" height="40" fill="#8090a0" rx="4"/>
+          <ellipse cx="500" cy="180" rx="20" ry="10" fill="#f5a800"/>
+        </svg>
+      </div>
+      <div class="tab-text">
+        <h3>Engineering for Project Success</h3>
+        <p>Our fully integrated engineering and construction teams work as one throughout the project lifecycle, reducing design risks, streamlining schedules and optimizing costs for better project outcomes.</p>
+        <a href="#" class="btn btn-yellow">Engineering Approach</a>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-construction">
+      <div class="tab-img" style="background:#8090a0">
+        <svg class="scene" viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="340" fill="#8090a0"/>
+          <rect x="0" y="240" width="600" height="100" fill="#606e7a"/>
+          <!-- Construction equipment -->
+          <rect x="80" y="180" width="200" height="70" fill="#607080" rx="4"/>
+          <rect x="60" y="240" width="240" height="20" fill="#506070" rx="3"/>
+          <rect x="50" y="255" width="30" height="30" rx="15" fill="#405060"/>
+          <rect x="240" y="255" width="30" height="30" rx="15" fill="#405060"/>
+          <!-- Arm -->
+          <rect x="240" y="160" width="120" height="16" fill="#607080" rx="4" transform="rotate(-20,240,168)"/>
+          <!-- Bucket -->
+          <rect x="320" y="130" width="40" height="30" fill="#506070" rx="3"/>
+          <!-- Building being built -->
+          <rect x="380" y="80" width="160" height="170" fill="#a0b0c0" stroke="#8090a0" stroke-width="1"/>
+          <line x1="380" y1="120" x2="540" y2="120" stroke="#8090a0" stroke-width="1"/>
+          <line x1="380" y1="160" x2="540" y2="160" stroke="#8090a0" stroke-width="1"/>
+          <line x1="380" y1="200" x2="540" y2="200" stroke="#8090a0" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="tab-text">
+        <h3>A Self-Perform Leader</h3>
+        <p>Kiewit's ability to self-perform the work that matters most ensures every detail is executed to the highest standard. Our extensive fleet and skilled workforce mean unmatched schedule certainty.</p>
+        <a href="#" class="btn btn-yellow">Construction Capabilities</a>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-procurement">
+      <div class="tab-img" style="background:#7a8e9e">
+        <svg class="scene" viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="340" fill="#7a8e9e"/>
+          <rect x="0" y="230" width="600" height="110" fill="#5a6e7e"/>
+          <!-- Supply chain / warehouse scene -->
+          <rect x="60" y="100" width="480" height="140" fill="#8a9eae" stroke="#6a7e8e" stroke-width="1"/>
+          <rect x="80" y="120" width="60" height="80" fill="#c8d6e0"/>
+          <rect x="160" y="120" width="60" height="80" fill="#c8d6e0"/>
+          <rect x="240" y="120" width="60" height="80" fill="#c8d6e0"/>
+          <rect x="320" y="120" width="60" height="80" fill="#c8d6e0"/>
+          <rect x="400" y="120" width="60" height="80" fill="#c8d6e0"/>
+          <!-- Forklift -->
+          <rect x="460" y="200" width="60" height="40" fill="#607080" rx="3"/>
+          <rect x="455" y="185" width="10" height="60" fill="#506070"/>
+          <rect x="455" y="185" width="30" height="6" fill="#405060"/>
+          <circle cx="465" cy="242" r="10" fill="#405060"/>
+          <circle cx="510" cy="242" r="10" fill="#405060"/>
+        </svg>
+      </div>
+      <div class="tab-text">
+        <h3>Procurement &amp; Supply Chain Management</h3>
+        <p>Our procurement and supply chain experts leverage scale, strategy and technology to ensure materials, equipment and services keep projects on track — reducing risk and improving cost certainty.</p>
+        <a href="#" class="btn btn-yellow">Procurement Solutions</a>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-delivery">
+      <div class="tab-img" style="background:#6e8090">
+        <svg class="scene" viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="340" fill="#6e8090"/>
+          <rect x="0" y="250" width="600" height="90" fill="#4e6070"/>
+          <!-- Road / project delivery scene -->
+          <rect x="200" y="80" width="200" height="180" fill="#8e9eb0" stroke="#6e7e90" stroke-width="1"/>
+          <line x1="200" y1="120" x2="400" y2="120" stroke="#6e7e90" stroke-width="1"/>
+          <line x1="200" y1="160" x2="400" y2="160" stroke="#6e7e90" stroke-width="1"/>
+          <line x1="200" y1="200" x2="400" y2="200" stroke="#6e7e90" stroke-width="1"/>
+          <line x1="300" y1="80" x2="300" y2="260" stroke="#6e7e90" stroke-width="1"/>
+          <!-- Checkmark -->
+          <circle cx="300" cy="170" r="40" fill="rgba(245,168,0,.15)" stroke="#f5a800" stroke-width="2"/>
+          <polyline points="280,170 295,186 325,154" stroke="#f5a800" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="tab-text">
+        <h3>Your Partner in Project Delivery</h3>
+        <p>Kiewit brings a flexible approach to project delivery, combining transparency and expertise to help our clients advance projects with confidence — from LUMP SUM to CMAR to EPC.</p>
+        <a href="#" class="btn btn-yellow">Project Delivery at Kiewit</a>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-development">
+      <div class="tab-img" style="background:#607080">
+        <svg class="scene" viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="340" fill="#607080"/>
+          <rect x="0" y="240" width="600" height="100" fill="#405060"/>
+          <!-- P3 / development scene -->
+          <rect x="100" y="100" width="400" height="150" fill="#708090" stroke="#506070" stroke-width="1"/>
+          <!-- Building silhouette -->
+          <rect x="140" y="130" width="80" height="120" fill="#506070"/>
+          <rect x="250" y="110" width="100" height="140" fill="#506070"/>
+          <rect x="380" y="150" width="70" height="100" fill="#506070"/>
+          <!-- Dollar / growth chart -->
+          <polyline points="140,220 200,190 280,200 360,165 440,150" stroke="#f5a800" stroke-width="2.5" fill="none"/>
+          <circle cx="440" cy="150" r="5" fill="#f5a800"/>
+        </svg>
+      </div>
+      <div class="tab-text">
+        <h3>Single-Source Responsibility</h3>
+        <p>As both developer and investor, Kiewit provides single-source responsibility for financing, execution and long-term performance on P3 and alternative delivery projects across North America.</p>
+        <a href="#" class="btn btn-yellow">Kiewit Development</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKETS SECTION -->
+<section class="markets-section">
+  <div class="container">
+    <div class="markets-intro">
+      <div class="section-label">Our Markets</div>
+      <h2 class="section-title">Built to Tackle Any Challenge</h2>
+      <p class="section-desc">No job is too large, too small, too complex or too challenging for Kiewit. Our unique organizational structure, backed by a vast network of resources, allows us to tackle projects of any size, in any market.</p>
+    </div>
+  </div>
+  <div class="markets-grid">
+    <!-- Power -->
+    <div class="market-card">
+      <div class="market-bg" style="background-color:#0a1830">
+        <svg width="100%" height="100%" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="300" height="300" fill="#0a1830"/>
+          <!-- Solar panels -->
+          <rect x="30" y="160" width="240" height="80" fill="#0d2040" stroke="#1a3060" stroke-width="1"/>
+          <line x1="30" y1="180" x2="270" y2="180" stroke="#1a3060" stroke-width="1"/>
+          <line x1="30" y1="200" x2="270" y2="200" stroke="#1a3060" stroke-width="1"/>
+          <line x1="30" y1="220" x2="270" y2="220" stroke="#1a3060" stroke-width="1"/>
+          <line x1="90" y1="160" x2="90" y2="240" stroke="#1a3060" stroke-width="1"/>
+          <line x1="150" y1="160" x2="150" y2="240" stroke="#1a3060" stroke-width="1"/>
+          <line x1="210" y1="160" x2="210" y2="240" stroke="#1a3060" stroke-width="1"/>
+          <!-- Sun -->
+          <circle cx="150" cy="90" r="35" fill="rgba(245,168,0,.15)" stroke="rgba(245,168,0,.4)" stroke-width="1"/>
+          <circle cx="150" cy="90" r="20" fill="rgba(245,168,0,.4)"/>
+          <!-- Rays -->
+          <line x1="150" y1="45" x2="150" y2="55" stroke="#f5a800" stroke-width="2" opacity=".5"/>
+          <line x1="185" y1="55" x2="178" y2="62" stroke="#f5a800" stroke-width="2" opacity=".5"/>
+          <line x1="195" y1="90" x2="185" y2="90" stroke="#f5a800" stroke-width="2" opacity=".5"/>
+          <line x1="115" y1="55" x2="122" y2="62" stroke="#f5a800" stroke-width="2" opacity=".5"/>
+          <line x1="105" y1="90" x2="115" y2="90" stroke="#f5a800" stroke-width="2" opacity=".5"/>
+        </svg>
+      </div>
+      <div class="market-info">
+        <svg class="market-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-3 20 17-22h-9l3-10z" fill="currentColor" stroke="none" opacity=".9"/></svg>
+        <div class="market-name">Power</div>
+        <a href="#" class="market-link">Read More →</a>
+      </div>
+    </div>
+    <!-- Transportation -->
+    <div class="market-card">
+      <div class="market-bg" style="background-color:#0e1a28">
+        <svg width="100%" height="100%" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="300" height="300" fill="#0e1a28"/>
+          <rect x="0" y="180" width="300" height="120" fill="#08101c"/>
+          <!-- Bridge -->
+          <rect x="20" y="160" width="260" height="10" fill="#1a2a3a"/>
+          <rect x="120" y="80" width="12" height="90" fill="#1a2a3a"/>
+          <line x1="126" y1="82" x2="40" y2="168" stroke="#f5a800" stroke-width="1.5" opacity=".6"/>
+          <line x1="126" y1="82" x2="80" y2="168" stroke="#f5a800" stroke-width="1.2" opacity=".5"/>
+          <line x1="126" y1="82" x2="120" y2="168" stroke="#f5a800" stroke-width="1" opacity=".4"/>
+          <line x1="126" y1="82" x2="220" y2="168" stroke="#f5a800" stroke-width="1.5" opacity=".6"/>
+          <line x1="126" y1="82" x2="180" y2="168" stroke="#f5a800" stroke-width="1.2" opacity=".5"/>
+          <line x1="126" y1="82" x2="140" y2="168" stroke="#f5a800" stroke-width="1" opacity=".4"/>
+          <!-- Road below -->
+          <line x1="148" y1="200" x2="148" y2="280" stroke="rgba(255,255,255,.15)" stroke-width="6" stroke-dasharray="20 15"/>
+        </svg>
+      </div>
+      <div class="market-info">
+        <svg class="market-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 28 L10 8 L26 8 L34 28 Z" stroke="currentColor" fill="none"/><line x1="2" y1="22" x2="34" y2="22"/><circle cx="9" cy="30" r="3" fill="currentColor"/><circle cx="27" cy="30" r="3" fill="currentColor"/></svg>
+        <div class="market-name">Transportation</div>
+        <a href="#" class="market-link">Read More →</a>
+      </div>
+    </div>
+    <!-- Water -->
+    <div class="market-card">
+      <div class="market-bg" style="background-color:#071520">
+        <svg width="100%" height="100%" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="300" height="300" fill="#071520"/>
+          <rect x="0" y="170" width="300" height="130" fill="#0a2030"/>
+          <!-- Dam -->
+          <path d="M60 170 L80 60 L220 60 L240 170 Z" fill="#122030" stroke="#1a3040" stroke-width="1"/>
+          <rect x="80" y="60" width="140" height="15" fill="#1a3040"/>
+          <!-- Water flowing -->
+          <path d="M0 175 Q75 165 150 175 Q225 185 300 175" stroke="#1e4060" stroke-width="3" fill="none" opacity=".8"/>
+          <path d="M0 195 Q75 185 150 195 Q225 205 300 195" stroke="#1e4060" stroke-width="2" fill="none" opacity=".6"/>
+          <path d="M0 215 Q75 205 150 215 Q225 225 300 215" stroke="#1e4060" stroke-width="2" fill="none" opacity=".4"/>
+          <!-- Spillway -->
+          <rect x="130" y="160" width="40" height="20" fill="#0e2a3e"/>
+          <rect x="140" y="175" width="20" height="30" fill="rgba(30,100,150,.4)"/>
+        </svg>
+      </div>
+      <div class="market-info">
+        <svg class="market-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 4 C18 4 6 16 6 22 a12 12 0 0 0 24 0 C30 16 18 4 18 4z" stroke="currentColor" fill="none"/></svg>
+        <div class="market-name">Water</div>
+        <a href="#" class="market-link">Read More →</a>
+      </div>
+    </div>
+    <!-- Oil Gas Chemical -->
+    <div class="market-card">
+      <div class="market-bg" style="background-color:#100e08">
+        <svg width="100%" height="100%" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="300" height="300" fill="#100e08"/>
+          <rect x="0" y="210" width="300" height="90" fill="#0a0808"/>
+          <!-- Refinery -->
+          <rect x="60" y="100" width="24" height="115" fill="#1e1c14"/>
+          <rect x="110" y="70" width="28" height="145" fill="#1e1c14"/>
+          <rect x="165" y="110" width="24" height="105" fill="#1e1c14"/>
+          <rect x="210" y="85" width="28" height="130" fill="#1e1c14"/>
+          <!-- Pipes -->
+          <rect x="60" y="180" width="180" height="8" fill="#1a1810" rx="4"/>
+          <rect x="60" y="195" width="180" height="6" fill="#1a1810" rx="3"/>
+          <!-- Flare -->
+          <line x1="124" y1="70" x2="124" y2="40" stroke="#1e1c14" stroke-width="3"/>
+          <ellipse cx="124" cy="36" rx="6" ry="10" fill="#f5a800" opacity=".7"/>
+          <ellipse cx="124" cy="33" rx="3" ry="6" fill="#fff" opacity=".4"/>
+        </svg>
+      </div>
+      <div class="market-info">
+        <svg class="market-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="18" cy="22" r="8"/><rect x="15" y="6" width="6" height="14" rx="3"/><line x1="10" y1="14" x2="26" y2="14"/></svg>
+        <div class="market-name">Oil, Gas &amp; Chemical</div>
+        <a href="#" class="market-link">Read More →</a>
+      </div>
+    </div>
+    <!-- Marine -->
+    <div class="market-card">
+      <div class="market-bg" style="background-color:#061420">
+        <svg width="100%" height="100%" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="300" height="300" fill="#061420"/>
+          <!-- Ocean waves -->
+          <path d="M0 180 Q37 165 75 180 Q112 195 150 180 Q187 165 225 180 Q262 195 300 180 L300 300 L0 300 Z" fill="#0a2030"/>
+          <path d="M0 200 Q37 185 75 200 Q112 215 150 200 Q187 185 225 200 Q262 215 300 200" stroke="#1a4060" stroke-width="2" fill="none" opacity=".6"/>
+          <!-- Ship hull -->
+          <path d="M60 170 L70 140 L230 140 L240 170 Z" fill="#1a2a3a" stroke="#2a3a4a" stroke-width="1"/>
+          <rect x="90" y="100" width="120" height="45" fill="#1a2a3a" stroke="#2a3a4a" stroke-width="1"/>
+          <!-- Mast -->
+          <line x1="150" y1="100" x2="150" y2="60" stroke="#2a3a4a" stroke-width="2"/>
+          <line x1="130" y1="75" x2="170" y2="75" stroke="#2a3a4a" stroke-width="1"/>
+          <!-- Light -->
+          <circle cx="150" cy="60" r="4" fill="#f5a800" opacity=".8"/>
+        </svg>
+      </div>
+      <div class="market-info">
+        <svg class="market-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 24 L10 12 L26 12 L32 24 L4 24z"/><line x1="18" y1="12" x2="18" y2="4"/><line x1="10" y1="8" x2="26" y2="8"/></svg>
+        <div class="market-name">Marine</div>
+        <a href="#" class="market-link">Read More →</a>
+      </div>
+    </div>
+    <!-- Building -->
+    <div class="market-card">
+      <div class="market-bg" style="background-color:#0e1218">
+        <svg width="100%" height="100%" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="300" height="300" fill="#0e1218"/>
+          <rect x="0" y="220" width="300" height="80" fill="#080c10"/>
+          <!-- Building skyline -->
+          <rect x="30" y="100" width="50" height="125" fill="#1a2030"/>
+          <rect x="50" y="80" width="30" height="20" fill="#1a2030"/>
+          <rect x="100" y="60" width="60" height="165" fill="#1a2030"/>
+          <rect x="180" y="90" width="50" height="135" fill="#1a2030"/>
+          <rect x="240" y="120" width="40" height="105" fill="#1a2030"/>
+          <!-- Windows -->
+          <rect x="38" y="110" width="10" height="8" fill="#f5a800" opacity=".4"/>
+          <rect x="55" y="110" width="10" height="8" fill="#f5a800" opacity=".3"/>
+          <rect x="108" y="70" width="10" height="8" fill="#f5a800" opacity=".5"/>
+          <rect x="130" y="70" width="10" height="8" fill="#f5a800" opacity=".3"/>
+          <rect x="108" y="90" width="10" height="8" fill="#f5a800" opacity=".4"/>
+          <rect x="190" y="100" width="10" height="8" fill="#f5a800" opacity=".4"/>
+          <rect x="210" y="100" width="10" height="8" fill="#f5a800" opacity=".25"/>
+        </svg>
+      </div>
+      <div class="market-info">
+        <svg class="market-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="12" width="28" height="22"/><path d="M2 12 L18 2 L34 12"/><rect x="14" y="22" width="8" height="12"/></svg>
+        <div class="market-name">Building</div>
+        <a href="#" class="market-link">Read More →</a>
+      </div>
+    </div>
+    <!-- Industrial -->
+    <div class="market-card">
+      <div class="market-bg" style="background-color:#0c0e14">
+        <svg width="100%" height="100%" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="300" height="300" fill="#0c0e14"/>
+          <rect x="0" y="230" width="300" height="70" fill="#080a10"/>
+          <!-- Data center / industrial rows -->
+          <rect x="40" y="90" width="220" height="145" fill="#12161e" stroke="#1c2028" stroke-width="1"/>
+          <rect x="50" y="100" width="200" height="30" fill="#181c24" stroke="#222630" stroke-width="1"/>
+          <rect x="50" y="138" width="200" height="30" fill="#181c24" stroke="#222630" stroke-width="1"/>
+          <rect x="50" y="176" width="200" height="30" fill="#181c24" stroke="#222630" stroke-width="1"/>
+          <!-- Status lights -->
+          <circle cx="238" cy="115" r="4" fill="#f5a800" opacity=".9"/>
+          <circle cx="228" cy="115" r="4" fill="rgba(30,200,80,.7)"/>
+          <circle cx="218" cy="115" r="4" fill="rgba(30,200,80,.7)"/>
+          <circle cx="238" cy="153" r="4" fill="rgba(30,200,80,.7)"/>
+          <circle cx="228" cy="153" r="4" fill="rgba(30,200,80,.7)"/>
+          <circle cx="238" cy="191" r="4" fill="rgba(30,200,80,.7)"/>
+        </svg>
+      </div>
+      <div class="market-info">
+        <svg class="market-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="8" width="28" height="6" rx="1"/><rect x="4" y="18" width="28" height="6" rx="1"/><rect x="4" y="28" width="28" height="6" rx="1"/><circle cx="29" cy="11" r="2" fill="currentColor"/><circle cx="29" cy="21" r="2" fill="currentColor"/><circle cx="29" cy="31" r="2" fill="currentColor"/></svg>
+        <div class="market-name">Industrial</div>
+        <a href="#" class="market-link">Read More →</a>
+      </div>
+    </div>
+    <!-- Mining -->
+    <div class="market-card">
+      <div class="market-bg" style="background-color:#0e0c08">
+        <svg width="100%" height="100%" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="300" height="300" fill="#0e0c08"/>
+          <rect x="0" y="200" width="300" height="100" fill="#0a0806"/>
+          <!-- Open pit mining -->
+          <ellipse cx="150" cy="160" rx="130" ry="60" fill="none" stroke="#1e1c14" stroke-width="12"/>
+          <ellipse cx="150" cy="160" rx="100" ry="45" fill="none" stroke="#1e1c14" stroke-width="10"/>
+          <ellipse cx="150" cy="160" rx="70" ry="30" fill="none" stroke="#1e1c14" stroke-width="8"/>
+          <ellipse cx="150" cy="160" rx="40" ry="16" fill="#1e1c14"/>
+          <!-- Haul truck -->
+          <rect x="60" y="175" width="55" height="28" fill="#2a2420" rx="3"/>
+          <rect x="55" y="182" width="20" height="21" fill="#2a2420" rx="2"/>
+          <circle cx="68" cy="204" r="9" fill="#1a1810"/>
+          <circle cx="104" cy="204" r="9" fill="#1a1810"/>
+          <!-- Highlight -->
+          <ellipse cx="80" cy="175" rx="20" ry="4" fill="#f5a800" opacity=".3"/>
+        </svg>
+      </div>
+      <div class="market-info">
+        <svg class="market-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 28 L12 8 L24 8 L32 28"/><line x1="4" y1="22" x2="32" y2="22"/><line x1="8" y1="28" x2="28" y2="28"/></svg>
+        <div class="market-name">Mining</div>
+        <a href="#" class="market-link">Read More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUCLEAR CTA -->
+<section class="nuclear-section">
+  <div class="container">
+    <div class="nuclear-inner">
+      <div class="nuclear-text">
+        <div class="section-label">Featured Market</div>
+        <h2 class="section-title">Nuclear Solutions</h2>
+        <p class="section-desc">Kiewit brings 140 years of construction experience and proven results as a direct-hire contractor to the nuclear industry to deliver scalable, future-ready solutions.</p>
+        <div style="margin-top:1.5rem"><a href="#" class="btn btn-yellow">Nuclear Capabilities</a></div>
+      </div>
+      <div class="nuclear-img">
+        <svg width="100%" height="100%" viewBox="0 0 560 340" xmlns="http://www.w3.org/2000/svg">
+          <rect width="560" height="340" fill="#001020"/>
+          <!-- Nuclear plant -->
+          <rect x="0" y="200" width="560" height="140" fill="#000810"/>
+          <!-- Cooling towers -->
+          <path d="M100 300 L130 140 L160 140 L190 300 Z" fill="#0a1828" stroke="#1a2838" stroke-width="1"/>
+          <path d="M115 140 Q145 155 175 140" stroke="#1a2838" stroke-width="1" fill="none"/>
+          <path d="M330 300 L360 130 L400 130 L430 300 Z" fill="#0a1828" stroke="#1a2838" stroke-width="1"/>
+          <path d="M345 130 Q380 148 415 130" stroke="#1a2838" stroke-width="1" fill="none"/>
+          <!-- Steam -->
+          <ellipse cx="145" cy="130" rx="30" ry="20" fill="rgba(200,220,240,.08)"/>
+          <ellipse cx="145" cy="105" rx="22" ry="16" fill="rgba(200,220,240,.06)"/>
+          <ellipse cx="145" cy="85" rx="16" ry="12" fill="rgba(200,220,240,.04)"/>
+          <ellipse cx="380" cy="120" rx="35" ry="22" fill="rgba(200,220,240,.08)"/>
+          <ellipse cx="380" cy="93" rx="25" ry="16" fill="rgba(200,220,240,.06)"/>
+          <!-- Main building -->
+          <rect x="200" y="160" width="120" height="145" fill="#0a1828" stroke="#1a2838" stroke-width="1"/>
+          <!-- Reactor dome -->
+          <ellipse cx="260" cy="160" rx="50" ry="40" fill="#0d2038" stroke="#1a3048" stroke-width="1"/>
+          <!-- Atom symbol glow -->
+          <circle cx="260" cy="160" r="15" fill="rgba(245,168,0,.1)" stroke="rgba(245,168,0,.3)" stroke-width="1"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREERS SECTION -->
+<section class="careers-section">
+  <div class="container">
+    <div class="careers-intro">
+      <div class="section-label">Careers at Kiewit</div>
+      <h2 class="section-title">Build Your Best.</h2>
+      <p class="section-desc" style="margin-bottom:2rem">For 140 years, Kiewit people have helped provide communities reliable energy, safe transportation, clean water, accessible health care and more. Here you'll be part of high-performing teams, learn from industry experts and have access to exceptional resources.</p>
+      <a href="#" class="btn btn-outline-dark">Explore All Careers</a>
+    </div>
+    <div class="careers-grid">
+      <div class="career-card">
+        <h3>Students &amp; Recent Graduates</h3>
+        <p>Find out why Kiewit is where classroom knowledge becomes real-world impact. Internships, co-ops, and full-time opportunities await.</p>
+        <a href="#" class="career-link">Learn More</a>
+      </div>
+      <div class="career-card">
+        <h3>Staff Professionals</h3>
+        <p>Kiewit professionals deliver projects that shape the future — from concept through construction and beyond. Join a team that values expertise.</p>
+        <a href="#" class="career-link">Learn More</a>
+      </div>
+      <div class="career-card">
+        <h3>Skilled Craft</h3>
+        <p>Kiewit's skilled craft employees build iconic projects and get access to industry-leading training and development programs.</p>
+        <a href="#" class="career-link">Learn More</a>
+      </div>
+      <div class="career-card">
+        <h3>Life at Kiewit</h3>
+        <p>Kiewit is built for people who want more from their careers — more opportunity, more growth, more impact. Discover what sets us apart.</p>
+        <a href="#" class="career-link">Learn More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <svg viewBox="0 0 140 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="28" font-family="Montserrat,sans-serif" font-weight="900" font-size="26" fill="#ffffff" letter-spacing="1">KIEWIT</text>
+          </svg>
+        </div>
+        <p class="footer-about">Building Tomorrow Since 1884. Bringing expert solutions to the industry's toughest challenges.</p>
+        <div class="footer-social">
+          <a href="#" class="social-icon" title="Facebook">f</a>
+          <a href="#" class="social-icon" title="Twitter">𝕏</a>
+          <a href="#" class="social-icon" title="Instagram">in</a>
+          <a href="#" class="social-icon" title="YouTube">▶</a>
+          <a href="#" class="social-icon" title="LinkedIn">li</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Markets</h4>
+        <ul>
+          <li><a href="#">Power</a></li>
+          <li><a href="#">Transportation</a></li>
+          <li><a href="#">Water</a></li>
+          <li><a href="#">Oil, Gas &amp; Chemical</a></li>
+          <li><a href="#">Marine</a></li>
+          <li><a href="#">Building</a></li>
+          <li><a href="#">Industrial</a></li>
+          <li><a href="#">Mining</a></li>
+          <li><a href="#">Nuclear</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Construction</a></li>
+          <li><a href="#">Engineering</a></li>
+          <li><a href="#">Procurement</a></li>
+          <li><a href="#">Project Delivery</a></li>
+          <li><a href="#">Development &amp; Investment</a></li>
+          <li><a href="#">Our Projects</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Kiewit</a></li>
+          <li><a href="#">Newsroom</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Vendors</a></li>
+          <li><a href="#">Locations</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 Kiewit Corporation. All rights reserved. Since 1884.</div>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Statement</a>
+        <a href="#">Terms and Conditions</a>
+        <a href="#">Accessibility</a>
+        <a href="#">Cookie Settings</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── HERO SLIDER ──────────────────────────────────────────
+const slides = document.querySelectorAll('.slide');
+const dotsContainer = document.getElementById('dots');
+let current = 0, timer;
+
+slides.forEach((_,i) => {
+  const d = document.createElement('button');
+  d.className = 'dot' + (i===0?' active':'');
+  d.setAttribute('aria-label','Slide '+(i+1));
+  d.onclick = () => goTo(i);
+  dotsContainer.appendChild(d);
+});
+const dots = document.querySelectorAll('.dot');
+
+function goTo(n){
+  slides[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current = (n + slides.length) % slides.length;
+  slides[current].classList.add('active');
+  dots[current].classList.add('active');
+  resetTimer();
+}
+
+function resetTimer(){
+  clearInterval(timer);
+  timer = setInterval(() => goTo(current+1), 5500);
+}
+
+document.getElementById('nextBtn').onclick = () => goTo(current+1);
+document.getElementById('prevBtn').onclick = () => goTo(current-1);
+resetTimer();
+
+// ── TABS ─────────────────────────────────────────────────
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.onclick = function(){
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    this.classList.add('active');
+    document.getElementById('tab-'+this.dataset.tab).classList.add('active');
+  };
+});
+
+// ── MOBILE NAV ───────────────────────────────────────────
+document.getElementById('navToggle').onclick = function(){
+  const menu = document.querySelector('.nav-menu');
+  const open = menu.style.display === 'flex';
+  menu.style.display = open ? 'none' : 'flex';
+  menu.style.flexDirection = 'column';
+  menu.style.position = 'absolute';
+  menu.style.top = '64px';
+  menu.style.left = '0';
+  menu.style.right = '0';
+  menu.style.background = '#fff';
+  menu.style.boxShadow = '0 8px 24px rgba(0,0,0,.15)';
+  menu.style.padding = '1rem 1.5rem';
+  menu.style.zIndex = '999';
+};
+
+// ── SCROLL STATS COUNTER ──────────────────────────────────
+function animateCounters(){
+  const stats = document.querySelectorAll('.stat-num');
+  stats.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .5s, transform .5s';
+  });
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'none';
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:.3});
+  stats.forEach(s => obs.observe(s));
+}
+animateCounters();
+</script>
+</body>
+</html>
